@@ -1,0 +1,180 @@
+{
+  "$comment": "Machine-readable digest of the BMSCE AICTE Activity Points rulebook. Transcribed from 'Activity points list.pdf' (5pp, Dean-Student Affairs handout). Every entry carries a `verify` flag: 'ok' = read cleanly off the page, 'check' = ambiguous or likely error in the source, 'missing' = the source states no value.",
+  "source": {
+    "document": "Activity points list.pdf",
+    "issuer": "BMS College of Engineering, Bengaluru-19 — Office of the Dean, Student Affairs",
+    "institution_type": "Autonomous, affiliated to VTU",
+    "pages": 5,
+    "transcribed_on": "2026-08-29",
+    "transcription_note": "Source is an Adobe Scan capture. All table values below were read from the page images, not from OCR text, so the OCR gaps in the raw extraction are resolved."
+  },
+
+  "global": {
+    "required_points": {
+      "regular_entry": 100,
+      "lateral_entry": 75,
+      "verify": "ok",
+      "note": "Per-user field, not a constant. AICTE frames this as 400 hours = 100 points."
+    },
+    "per_activity_cap": {
+      "value": 20,
+      "verify": "ok",
+      "note": "'Maximum of 20 points will be awarded for each of the activity.' Applies per activity category."
+    },
+    "source_caps": {
+      "college_events": 60,
+      "ngo_volunteering": 40,
+      "verify": "ok",
+      "note": "Rule 13. THIS IS A SECOND, INDEPENDENT CAP AXIS. Every logged activity needs a `source` tag (college | ngo) in addition to its category, and the engine must enforce caps on both axes. 60 + 40 = 100, so these two caps together define the total."
+    },
+    "annual_minimum": {
+      "points_per_year": 30,
+      "verify": "check",
+      "note": "Rule 14. 30 x 4 years = 120, which exceeds the 100-point requirement. Model as a per-year compliance checkpoint tracked SEPARATELY from cumulative completion — not as a simple running sum. Two distinct progress indicators in the UI."
+    },
+    "proof_requirements": {
+      "required_artifacts": ["1-page report", "geo-tagged photos", "certificate"],
+      "must_state": ["activity details", "number of participants", "location", "outcomes"],
+      "submitted_to": "proctors (soft copy); department coordinator verifies at year end",
+      "verify": "ok",
+      "note": "Proof upload is a core feature, not optional."
+    },
+    "report_points_ambiguity": {
+      "quoted": "1 page report with photos and the certificate (5 activity points)",
+      "verify": "check",
+      "note": "UNRESOLVED. Two readings: (a) a correctly-documented activity earns a baseline 5 points, or (b) 5 points is the floor value of a minimal submission. Ask the Dean's office or a proctor before implementing. Do not guess in code — put it behind a config flag."
+    }
+  },
+
+  "categories": [
+    {
+      "id": "nss_and_clubs",
+      "name": "NSS and Other Club Activities",
+      "max_points": 20,
+      "cap_scope": "per_activity",
+      "cap_note": "Source header reads 'Max 20 points per category', and the table gives each activity its own Max Points cell. So blood donation, book drive and INDEC each cap at 20 independently — this section alone can yield 60.",
+      "verify": "check",
+      "default_source": "college",
+      "rules": [
+        { "activity": "Blood Donation", "criteria": "Once in a semester", "points": 10, "max": 20, "verify": "ok" },
+        { "activity": "Blood Donation", "criteria": "More than once a year", "points": 20, "max": 20, "verify": "ok" },
+        { "activity": "Book Collection Drive", "criteria": "Coordinator role", "points": 5, "max": 20, "verify": "ok" },
+        { "activity": "Book Collection Drive", "criteria": "Coordinator role (four or more per year)", "points": 20, "max": 20, "verify": "ok" },
+        { "activity": "INDEC (Industrial Engineering Club) Activity", "criteria": "Once in a year", "points": 20, "max": 20, "verify": "ok" }
+      ]
+    },
+    {
+      "id": "professional_bodies",
+      "name": "Professional Body Activities & Coordination",
+      "max_points": 20,
+      "cap_scope": "category",
+      "default_source": "college",
+      "rules": [
+        { "activity": "Leadership/Organizing (IEEE, ACM, etc.)", "criteria": "Chairman / Secretary / Treasurer", "points": 20, "max": 20, "verify": "ok" },
+        { "activity": "Leadership/Organizing (IEEE, ACM, etc.)", "criteria": "Joint Secretary / Vice Chairman", "points": 20, "max": 20, "verify": "check", "verify_note": "Reads 20 on the page, identical to the senior tier above it, with EC Member at 10 below. A 20/15/10 gradient is the more plausible intent. Confirm before relying on it." },
+        { "activity": "Leadership/Organizing (IEEE, ACM, etc.)", "criteria": "EC Member", "points": 10, "max": 20, "verify": "ok" }
+      ]
+    },
+    {
+      "id": "fests",
+      "name": "Technical and Cultural Fests at the College Level",
+      "max_points": 20,
+      "cap_scope": "per_fest",
+      "cap_note": "'Maximum points for these categories are 20 per fest.' PHASESHIFT and UTSAV cap separately.",
+      "default_source": "college",
+      "rules": [
+        { "activity": "PHASESHIFT", "criteria": "Core committee", "points": 20, "max": 20, "verify": "ok" },
+        { "activity": "PHASESHIFT", "criteria": "Senior coordinators", "points": 18, "max": 20, "verify": "ok" },
+        { "activity": "PHASESHIFT", "criteria": "Junior coordinators / Event coordinators", "points": 14, "max": 20, "verify": "ok" },
+        { "activity": "PHASESHIFT", "criteria": "Volunteers / Event volunteers", "points": 10, "max": 20, "verify": "ok" },
+        { "activity": "PHASESHIFT", "criteria": "Club coordinator", "points": 18, "max": 20, "verify": "ok" },
+        { "activity": "UTSAV", "criteria": "Core committee", "points": 20, "max": 20, "verify": "ok" },
+        { "activity": "UTSAV", "criteria": "Senior coordinators", "points": 18, "max": 20, "verify": "ok" },
+        { "activity": "UTSAV", "criteria": "Junior coordinators / Event coordinators", "points": 14, "max": 20, "verify": "ok" },
+        { "activity": "UTSAV", "criteria": "Volunteers / Event volunteers", "points": 10, "max": 20, "verify": "ok" },
+        { "activity": "UTSAV", "criteria": "Club coordinator", "points": 18, "max": 20, "verify": "ok" }
+      ]
+    },
+    {
+      "id": "publications_patents",
+      "name": "Publications and Patents",
+      "max_points": 20,
+      "cap_scope": "category",
+      "default_source": "college",
+      "rules": [
+        { "activity": "Publications", "criteria": "WOS/Scopus Journal (Submitted)", "points": 10, "max": 20, "verify": "ok" },
+        { "activity": "Publications", "criteria": "WOS/Scopus Journal (Published)", "points": 20, "max": 20, "verify": "ok" },
+        { "activity": "Publications", "criteria": "Scopus Conference (Submitted)", "points": 10, "max": 20, "verify": "ok" },
+        { "activity": "Publications", "criteria": "Scopus Conference (Published)", "points": 15, "max": 20, "verify": "ok" },
+        { "activity": "Publications", "criteria": "Other Journal/Conference (Published)", "points": 5, "max": 20, "verify": "ok" },
+        { "activity": "Publications", "criteria": "Project to Paper", "points": 20, "max": 20, "verify": "ok" },
+        { "activity": "Patents", "criteria": "Filing", "points": 10, "max": 20, "verify": "ok" },
+        { "activity": "Patents", "criteria": "Granted", "points": 20, "max": 20, "verify": "ok" }
+      ]
+    },
+    {
+      "id": "qualifying_exams",
+      "name": "Qualifying Exams",
+      "max_points": 20,
+      "cap_scope": "category",
+      "default_source": "college",
+      "rules": [
+        { "activity": "GATE/CAT/Govt. Exams", "criteria": "Appeared", "points": 5, "max": 20, "verify": "ok" },
+        { "activity": "GATE/CAT/Govt. Exams", "criteria": "Qualified in GATE/CAT/GRE etc.", "points": 10, "max": 20, "verify": "ok" },
+        { "activity": "GATE/CAT/Govt. Exams", "criteria": "Good national ranking in GATE/CAT etc.", "points": 20, "max": 20, "verify": "ok" },
+        { "activity": "GATE/CAT/Govt. Exams", "criteria": "Cleared Govt. Exams", "points": 20, "max": 20, "verify": "ok" }
+      ]
+    },
+    {
+      "id": "health",
+      "name": "Health Related Activities",
+      "max_points": 20,
+      "cap_scope": "category",
+      "default_source": "college",
+      "rules": [
+        { "activity": "Events by BMSCE/other organizations", "criteria": "Walkathon with 10,000 steps/day (donating via IMPACT app)", "points": 2, "unit": "per day", "max": 20, "verify": "ok" },
+        { "activity": "Events by BMSCE/other organizations", "criteria": "Walk for 10 days", "points": 20, "max": 20, "verify": "ok", "note": "Internally consistent: 2 points/day x 10 days = 20." }
+      ]
+    },
+    {
+      "id": "value_added_courses",
+      "name": "Value Added Courses",
+      "max_points": 20,
+      "cap_scope": "category",
+      "default_source": "college",
+      "rules": [
+        { "activity": "Value Added Courses", "criteria": "One week course", "points": 10, "max": 20, "verify": "ok" },
+        { "activity": "Value Added Courses", "criteria": "Two weeks or more course", "points": 20, "max": 20, "verify": "ok" }
+      ]
+    }
+  ],
+
+  "narrative_rules": {
+    "$comment": "Pages 1-3 carry a separate 15-item prose list that overlaps the 7 tables above with coarser granularity. RECOMMENDATION: treat the tables as the authoritative rate card and use these only for activities the tables do not cover (marked covered_by_table: false).",
+    "items": [
+      { "n": 1, "activity": "Activities organized by NSS, NCC and other social clubs", "max": 20, "basis": "hours spent and days worked; certified by NSS/NCC/faculty coordinators", "covered_by_table": true, "table": "nss_and_clubs", "verify": "ok" },
+      { "n": 2, "activity": "College events (UTSAV, PHASE SHIFT)", "max": 20, "basis": "days worked; awarded by organizing secretary with Dean Student Affairs", "covered_by_table": true, "table": "fests", "verify": "ok" },
+      { "n": 3, "activity": "Teaching in Government school students", "max": 20, "basis": "days taught + days of preparation; assessed by faculty coordinator", "covered_by_table": false, "source_type": "ngo", "verify": "ok" },
+      { "n": 4, "activity": "Teaching online with Free Vidya Coaching and other NGOs", "max": 20, "basis": "days taught + days of preparation; college has an MoU", "covered_by_table": false, "source_type": "ngo", "verify": "ok" },
+      { "n": 5, "activity": "Participation in National events (e.g. All India Essay writing by NGOs)", "max": 20, "points_participation": 10, "points_winner": 20, "covered_by_table": false, "source_type": "ngo", "verify": "ok" },
+      { "n": 6, "activity": "Paper publication (IEEE, Springer etc.); same applies to Patent", "max": 20, "covered_by_table": true, "table": "publications_patents", "verify": "ok" },
+      { "n": 7, "activity": "Project work beyond curriculum solving societal issues", "points_base": 10, "points_national_competition": 20, "points_winner": 20, "max": 20, "covered_by_table": false, "verify": "check", "verify_note": "Source reads '...20 points if a student participates in a national level competition (20 points for a winner)'. Participation and winning both read as 20, which collapses the distinction. Confirm." },
+      { "n": 8, "activity": "Club coordinator", "max": 20, "condition": "organizes at least 10 events", "points_main_coordinator": 20, "points_co_coordinator": 10, "covered_by_table": false, "verify": "ok" },
+      { "n": 9, "activity": "Participation in seminars / workshops / Value added courses", "max": 20, "basis": "number of hours; awarded by faculty coordinator with HoD of organizing department", "covered_by_table": true, "table": "value_added_courses", "verify": "ok" },
+      { "n": 10, "activity": "Class Representative", "points": 5, "unit": "per year", "max": 20, "covered_by_table": false, "verify": "ok" },
+      { "n": 11, "activity": "Department Placement Coordinator (DPC)", "max": null, "covered_by_table": false, "verify": "missing", "verify_note": "GAP IN SOURCE. The document describes the DPC role in a full paragraph but states NO point value and NO maximum. You must ask the Dean's office. Do not invent a number." },
+      { "n": 12, "activity": "Organizing seminar/webinar at the department level", "max": 5, "basis": "communicate with resource person, prepare poster, circulate information, submit report to HoD", "covered_by_table": false, "verify": "ok", "note": "Note the max is 5, not 20 — the only category with a lower ceiling." },
+      { "n": 15, "activity": "Securing sponsorship for events", "rate_inr_per_point": 10000, "worked_example": "INR 25,000 = 2.5 points", "max": 20, "max_inr_for_full_points": 200000, "covered_by_table": false, "verify": "ok", "note": "Fractional points are possible here (2.5). Your points column must not be an integer type." }
+    ]
+  },
+
+  "open_questions": [
+    "Rule 11 (DPC) has no point value anywhere in the document.",
+    "Does a proper report earn 5 points in itself, or is 5 the floor value of a documented activity?",
+    "Section 1: does each activity cap at 20 independently (allowing 60 from this section alone), or does the section cap at 20 total?",
+    "Section 2: is Joint Secretary / Vice Chairman really equal to Chairman at 20?",
+    "Rule 7: participation in a national competition and winning both read as 20.",
+    "How does the 30-points-per-year floor interact with the 100-point ceiling across 4 years?",
+    "Which activities count as 'college events' vs 'NGO volunteering' for the 60/40 split? The document never gives an explicit mapping — the source_type fields above are inferred where marked."
+  ]
+}
